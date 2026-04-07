@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login & Signup | My Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: inherit; }
+        html { font-family: "Montserrat", sans-serif; height: 100%; font-size: 65.2%; box-sizing: border-box; -webkit-font-smoothing: antialiased; font-weight: 400; }
+        body { height: 100%; background: #e9ebee; color: #1d2129; display: flex; align-items: center; justify-content: center; perspective: 1500px; }
+
+        h1 { font-weight: 700; font-size: 3.5em; text-align: center; }
+        form input { background: #eee; border: none; padding: 12px 15px; margin: 8px 0; width: 100%; font-size: 1.4em; }
+        span { color: #333; font-size: 1.4em; display: inline-block; margin: 15px auto; font-weight: 100; }
+        span.remember { float: left; }
+        span.remember::before { content: ""; display: inline-block; width: 1em; height: 1em; border: 2px solid #999; vertical-align: top; margin-right: 4px; }
+        span.forget { float: right; }
+        span.clearfix { clear: both; display: table; }
+        span.loginwith { display: flex; justify-content: center; align-items: center; margin-top: 1em; }
+        span.loginwith::before, span.loginwith::after { content: ""; display: inline-block; width: 42%; height: 1px; background: #aaa; vertical-align: middle; margin: 0 5%; }
+        span.copy { display: block; text-align: center; margin-top: 1em; }
+
+        button { display: block; margin: 1em auto; border-radius: 40px; border: 1px solid #ff4b2b; background: #ff4b2b; color: #fff; font-size: 1.5em; font-weight: bold; padding: 0.8em 2em; letter-spacing: 1px; text-transform: uppercase; transition: transform 80ms ease-in; }
+        button i { vertical-align: middle; }
+        button:hover { cursor: pointer; }
+        button:active { transform: scale(0.95); }
+        button:focus { outline: none; }
+
+        #container { width: 95%; max-width: 800px; height: 500px; position: relative; border-radius: 20px; box-shadow: 0 14px 28px -10px rgba(0,0,0,0.1), 0 10px 10px -10px rgba(0,0,0,0.02); transform-style: preserve-3d; }
+
+        #container > div { position: absolute; width: 50%; min-width: 350px; height: 100%; top: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+        .content { width: 100%; padding: 2em 4em; text-align: center; }
+        .login { left: 0; background: #fafafa; border-radius: 20px 0 0 20px; }
+        .register { right: 0; z-index: 1; border-radius: 0 20px 20px 0; background: #fafafa; }
+        .page { right: 0; color: white; border-radius: 0 20px 20px 0; transform-origin: left center; }
+        .front { background: linear-gradient(-25deg, #ffcf00 0%, #fc4f4f 100%); z-index: 3; }
+        .back { background: linear-gradient(135deg, #fc4f4f 0%, #ffcf00 100%); z-index: 2; }
+
+        .userIcon, .bracketIcon { font-size: 25px; margin-bottom: 1em; }
+        .active .front { transform: rotateY(-180deg); }
+        .active .back { transform: rotateY(-180deg); }
+    </style>
+</head>
+<body>
+    <div id="container">
+
+        <!-- Login -->
+        <div class="login">
+            <div class="content">
+                <h1>Log In</h1>
+                <form method="POST" action="{% url 'login' %}">
+                    {% csrf_token %}
+                    <input type="text" name="username" placeholder="Username" required>
+                    <input type="password" name="password" placeholder="Password" required>
+                    <span class="remember">Remember me</span>
+                    <span class="forget"><a href="#">Forgot Password?</a></span>
+                    <span class="clearfix"></span>
+                    <button type="submit">Log In</button>
+                </form>
+                <span class="loginwith">Or Connect with</span>
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-github"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                <span class="copy">&copy; 2026</span>
+            </div>
+        </div>
+
+        <!-- Front Page -->
+        <div class="page front">
+            <div class="content">
+                <i class="fa-solid fa-user-plus userIcon"></i>
+                <h1>Hello, friend</h1>
+                <p>Enter your personal details and start your journey with us</p>
+                <button id="register">Register <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- Back Page -->
+        <div class="page back">
+            <div class="content">
+                <i class="fa-solid fa-right-to-bracket bracketIcon"></i>
+                <h1>Welcome Back!</h1>
+                <p>To keep connected with us please login with your personal info</p>
+                <button id="login"><i class="fa-solid fa-arrow-left"></i> Log In</button>
+            </div>
+        </div>
+
+        <!-- Register -->
+        <div class="register">
+            <div class="content">
+                <h1>Sign Up</h1>
+                <span class="loginwith">Or</span>
+                <form method="POST" action="{% url 'register' %}">
+                    {% csrf_token %}
+                    <input type="text" name="username" placeholder="Username" required>
+                    <input type="email" name="email" placeholder="Email" required>
+                    <input type="password" name="password" placeholder="Password" required>
+                    <span class="remember">I accept terms</span>
+                    <span class="clearfix"></span>
+                    <button type="submit">Register</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const registerButton = document.getElementById("register");
+        const loginButton = document.getElementById("login");
+        const container = document.getElementById("container");
+
+        registerButton.onclick = function() { container.className = 'active'; }
+        loginButton.onclick = function() { container.className = ''; }
+    </script>
+</body>
+</html>

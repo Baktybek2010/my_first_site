@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cart</title>
+<style>
+body { font-family: Arial; background: #f7f7f7; }
+.container { max-width: 600px; margin: 50px auto; background: #fff; padding: 20px; border-radius: 5px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px; text-align: left; border-bottom: 1px solid #ddd; }
+th { background: #007BFF; color: white; }
+.total { text-align: right; font-weight: bold; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="container">
+<h2>Your Cart</h2>
+<table>
+<tr>
+<th>Product</th>
+<th>Quantity</th>
+<th>Price</th>
+</tr>
+{% for item in cart_items %}
+<tr>
+<td>{{ item.product.name }}</td>
+<td>{{ item.quantity }}</td>
+<td>${{ item.quantity|floatformat:2 }} x ${{ item.product.price|floatformat:2 }} = ${{ item.quantity|floatformat:2|floatformat:2 }}</td>
+</tr>
+{% empty %}
+<tr><td colspan="3">Cart is empty</td></tr>
+{% endfor %}
+</table>
+<div class="total">
+Total: ${{ total_price|floatformat:2 }}
+</div>
+</div>
+</body>
+</html>
